@@ -133,6 +133,20 @@ p{margin:0}
 .cart .cf{padding:18px 24px 24px;border-top:1px solid var(--li2)}
 .cart .tot{display:flex;justify-content:space-between;font-size:17px;margin-bottom:14px}
 .cart .empty{text-align:center;padding:60px 10px}
+.cacct{text-align:center;margin-top:12px}
+/* cuenta */
+.acct{position:fixed;top:0;right:0;bottom:0;z-index:92;width:min(460px,100%);background:#fff;transform:translateX(102%);transition:.3s;display:flex;flex-direction:column}
+.acct.on{transform:none}
+.acct .ch{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--li2)}
+.acct .ch h3{font-size:24px;font-weight:300}
+.acct .acb{flex:1;overflow:auto;padding:26px 24px}
+.ajoin{margin-top:28px;padding:20px;border-radius:var(--r2);background:var(--cre)}
+.arow{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--li2);font-size:16px}
+.arow:hover span{transform:translateX(3px)}
+.arow span{transition:.15s;color:var(--mu)}
+.uacc.in:after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px #fff}
+.coacct{margin:0 0 22px;font-size:15px}
+[hidden]{display:none!important}
 /* tarjeta de producto */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
 .pc{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:#fff}
@@ -449,3 +463,23 @@ a.card .lnk{margin-top:auto;padding-top:18px;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .are .fact{background:#fff}
+/* 26/11: mismo tipo de corte que tuvo Black Mason en escritorio (24/11). 1fr no baja de lo que mide su contenido
+   y los botones no parten línea, así que la tarjeta empujaba fuera de la pantalla (home a 1025 px, tienda y ficha a 312 px).
+   Columnas que pueden encogerse y botones que pasan a la línea de abajo. */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ultras{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pdp{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.gal{grid-template-columns:84px minmax(0,1fr)}
+.ul>div[style*="flex"]{flex-wrap:wrap;justify-content:center}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pdp,.gal{grid-template-columns:minmax(0,1fr)}.ultras{grid-template-columns:none}}
+@media (max-width:900px){.hero .wrap,.ciencia,.dura,.club,.split,.co,.faqf,.lban .wrap,.duplas,.dupx,.cards3,.stores,.journal{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+input[type=search]{min-width:0}
+@media (max-width:360px){
+  .btn{white-space:normal;height:auto;min-height:48px;padding:10px 18px;text-align:center;line-height:1.2}
+  .pc .pr{flex-wrap:wrap}.pc .pr .dura{margin-left:0}
+}
+
+@media (max-width:900px){.hero .ph{height:auto!important}}
+@media (max-width:360px){.fact b{font-size:22px;overflow-wrap:anywhere}}

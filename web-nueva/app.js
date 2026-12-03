@@ -12,6 +12,24 @@
   const lock = on => document.body.classList.toggle('lock', on);
   function toast(t) { let el = $('.toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400) }
 
+  /* ---------- cuenta (maqueta: sesión simulada; guarda solo correo y nombre en este navegador, nunca la contraseña) ---------- */
+  let user = store.get('mason_usuario', null);
+  function pintaCuenta() {
+    const on = !!(user && user.correo);
+    $$('[data-si]').forEach(e => e.hidden = !on); $$('[data-no]').forEach(e => e.hidden = on);
+    $$('.uacc').forEach(e => e.classList.toggle('in', on));
+    $$('[data-u=correo]').forEach(e => e.textContent = on ? user.correo : '');
+    $$('[data-u=saludo]').forEach(e => e.textContent = on && user.nombre ? ', ' + user.nombre : '');
+    const f = $('#cofrm'); if (f && on) { if (!f.correo.value) f.correo.value = user.correo; if (user.nombre && !f.nombre.value) f.nombre.value = user.nombre }
+  }
+  function entrar(correo, nombre) { user = { correo: correo.trim().toLowerCase(), nombre: (nombre || '').trim() }; store.set('mason_usuario', user); pintaCuenta() }
+  function salir() { user = null; store.set('mason_usuario', null); pintaCuenta(); toast('Cerraste sesión') }
+  document.addEventListener('submit', e => {
+    const f = e.target;
+    if (f.matches('[data-login]')) { e.preventDefault(); entrar(f.correo.value); f.reset(); toast('Ingresaste como ' + user.correo) }
+    else if (f.matches('[data-join]')) { e.preventDefault(); entrar(f.correo.value, f.nombre.value); f.reset(); toast('¡Bienvenido al Club Mason! Ya ingresaste con tu cuenta') }
+  });
+
   /* ---------- carrito ---------- */
   let cart = store.get('mason_carrito', []).filter(i => P[i.sku]);
   const unit = i => P[i.sku].precio * (i.sus ? 1 - SUS : 1);
@@ -31,6 +49,7 @@
     $('.ship .bar i').style.width = Math.min(100, st / ENVIO * 100) + '%';
     $('.cart .tot b').textContent = money(st);
     $('.cart .cf .btn').toggleAttribute('disabled', !n);
+    $$('[data-concarrito]').forEach(e => e.hidden = !n);
     if (!n) { b.innerHTML = `<div class="empty"><p class="h3">Tu carrito está vacío</p><p class="mu sm" style="margin:10px 0 22px">Empieza por lo que más eligen nuestros clientes.</p><a class="btn" href="tienda.html#mas-vendidos">Ver más vendidos</a></div>`; return }
     b.innerHTML = cart.map((i, k) => { const p = P[i.sku]; return `<div class="ci"><a class="im" href="${p.url}"><img src="${p.img}" alt=""></a>
       <div><a class="n" href="${p.url}">${p.n}</a><div class="s">${p.pres}${p.dias ? ' · te dura ' + p.dias + ' días' : ''}</div>
@@ -45,20 +64,27 @@
     return '';
   }
   function openCart() { $('.cart').classList.add('on'); $('.ov').classList.add('on'); lock(true) }
-  function closeAll() { $$('.cart,.srch,.mob,.ov,.pop,.chatp').forEach(e => e.classList.remove('on')); lock(false) }
+  function openAcct() { $('.acct').classList.add('on'); $('.ov').classList.add('on'); lock(true); const i = $('.acct [data-no] input'); if (i && !user) setTimeout(() => i.focus(), 250) }
+  function closeAll() { $$('.cart,.acct,.srch,.mob,.ov,.pop,.chatp').forEach(e => e.classList.remove('on')); lock(false) }
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-add],[data-q],[data-rm],[data-open],[data-close]'); if (!t) return;
+    const t = e.target.closest('[data-add],[data-q],[data-rm],[data-open],[data-close],[data-logout],[data-forgot]'); if (!t) return;
+    if (t.hasAttribute('data-logout')) { salir(); return }
+    if (t.hasAttribute('data-forgot')) { e.preventDefault(); toast('Maqueta: la recuperación de contraseña se conecta a la tienda'); return }
     if (t.dataset.add) { e.preventDefault(); if (t.dataset.two) add(t.dataset.two, 1, 0, false); add(t.dataset.add, 1, 0, !t.hasAttribute('data-noopen')) }
     else if (t.dataset.q) { const i = cart[+t.dataset.q]; i.q += +t.dataset.d; if (i.q < 1) cart.splice(+t.dataset.q, 1); save() }
     else if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); save() }
     else if (t.dataset.open) { e.preventDefault(); const w = t.dataset.open; closeAll();
       if (w === 'cart') openCart();
+      if (w === 'acct') openAcct();
       if (w === 'srch') { $('.srch').classList.add('on'); $('.ov').classList.add('on'); lock(true); setTimeout(() => $('.srch input').focus(), 250); srch('') }
       if (w === 'mob') { $('.mob').classList.add('on'); lock(true) }
       if (w === 'chat') $('.chatp').classList.add('on') }
     else if (t.dataset.close !== undefined) { e.preventDefault(); closeAll() }
   });
-  document.addEventListener('change', e => { if (e.target.dataset.sus) { const i = cart[+e.target.dataset.sus]; i.sus = +e.target.value; save() } });
+  document.addEventListener('change', e => { if (e.target.dataset.sus) { const k = +e.target.dataset.sus, i = cart[k]; i.sus = +e.target.value;
+    const o = cart.find((x, j) => j !== k && x.sku === i.sku && x.sus === i.sus); if (o) { o.q += i.q; cart.splice(k, 1) } save() } });
+  /* otra pestaña cambió el carrito o la sesión */
+  addEventListener('storage', e => { if (e.key === 'mason_carrito') { cart = store.get('mason_carrito', []).filter(i => P[i.sku]); render() } if (e.key === 'mason_usuario') { user = store.get('mason_usuario', null); pintaCuenta() } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll() });
   $('.ov').addEventListener('click', closeAll);
 
@@ -202,11 +228,12 @@
     co.innerHTML = cart.length ? cart.map(i => { const p = P[i.sku]; return `<div class="ci" style="grid-template-columns:60px 1fr auto;padding:12px 0"><div class="im" style="height:70px"><img src="${p.img}" style="height:60px" alt=""></div><div><div class="n" style="font-size:14px">${p.n} × ${i.q}</div><div class="s">${i.sus ? 'Suscripción' : 'Compra única'}</div></div><div class="pr" style="font-size:14px">${money(unit(i) * i.q)}</div></div>` }).join('') +
       `<div style="display:flex;justify-content:space-between;margin-top:14px"><span>Subtotal</span><span>${money(st)}</span></div><div style="display:flex;justify-content:space-between;margin-top:6px" class="mu"><span>Envío (Lima Metropolitana)</span><span>${env ? 'según distrito' : 'Gratis'}</span></div><div style="display:flex;justify-content:space-between;margin-top:14px;font-size:19px;font-weight:500"><span>Total</span><span>${money(st)}</span></div>`
       : '<p class="mu">Tu carrito está vacío. <a class="lnk" href="tienda.html">Ver productos</a></p>';
+    $('#cofrm button.btn').toggleAttribute('disabled', !cart.length);
     $('#cofrm').addEventListener('submit', e => { e.preventDefault(); toast('Esta es una maqueta: aquí no se procesa ningún pago') });
   }
 
   /* ---------- aparición suave ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.fade').forEach(e => io.observe(e));
-  render();
+  render(); pintaCuenta();
 })();
