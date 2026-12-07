@@ -483,3 +483,60 @@ input[type=search]{min-width:0}
 
 @media (max-width:900px){.hero .ph{height:auto!important}}
 @media (max-width:360px){.fact b{font-size:22px;overflow-wrap:anywhere}}
+
+/* ===== Cambios de Víctor, 7/12/2026 («CAMBIOS NUEVA WEB DIC 2026» + modelo de diseño) ===== */
+/* títulos con más aire entre letras */
+h1,h2,h3,h4{letter-spacing:0}
+.h1{letter-spacing:-.005em;line-height:1.06}
+.h2{letter-spacing:0}
+.buy h1,.calc .big,.fact b{letter-spacing:0}
+/* banner principal a todo el ancho (ref. Arrae y Seed) */
+/* la foto entra completa (cara y frasco), pegada a la derecha y fundida hacia la izquierda */
+.hero.full{position:relative;background:linear-gradient(90deg,#F4EFE8 0%,#ECE5DC 100%)}
+.hero.full .bg{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.hero.full::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,239,232,.95) 0%,rgba(244,239,232,.8) 34%,rgba(244,239,232,0) 50%);z-index:1}
+.hero.full .wrap{position:relative;z-index:2;grid-template-columns:1fr;min-height:min(720px,84vh)}
+/* compra por objetivo: frasco centrado y completo */
+.obj{height:auto;min-height:clamp(230px,21vw,280px);display:grid;grid-template-columns:minmax(0,1fr);justify-content:normal;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;gap:10px;padding:20px 18px 18px}
+.obj b{justify-self:stretch;text-align:left;line-height:1.2}
+.obj img{position:static;height:clamp(96px,9vw,128px);width:auto;align-self:center}
+.obj small{max-width:none;padding:0 30px}
+.obj .go{top:auto;bottom:14px;right:14px}
+.mtile{height:178px;padding:12px;justify-content:flex-start;gap:8px;overflow:visible}
+.mtile span{font-size:13px;min-height:32px}
+.mtile img{height:96px;margin:auto}
+/* tarjetas de producto: un solo contenedor redondeado (sin puntas) + Comprar ahora */
+.pc{padding:10px 10px 14px;border-radius:var(--r);overflow:hidden}
+.pc .im{border-radius:14px}
+.pc .bd{padding:14px 6px 12px;flex:1}
+.pc .buy1{margin-top:auto}
+.btn.am:hover{background:#F2BC22;color:var(--ink)}
+/* banner de la Línea Ultra a todo el ancho */
+.bfull .slider{border-radius:0}
+.bfull .dots{padding:0 var(--gut)}
+/* Línea Ultra con fondo (ref. Seed) */
+.ultra-bg{position:relative;overflow:hidden;background:linear-gradient(135deg,#FFF3D1 0%,#FBE2B4 45%,#F6C98F 100%)}
+.ultra-bg::before,.ultra-bg::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.ultra-bg::before{width:46vw;height:46vw;left:-12vw;top:-18vw;background:rgba(251,202,63,.55)}
+.ultra-bg::after{width:40vw;height:40vw;right:-10vw;bottom:-16vw;background:rgba(236,140,62,.35)}
+.ultra-bg .wrap{position:relative;z-index:1}
+.ultra-bg .ul{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(120,70,10,.10)}
+.ultra-bg .ul .stage{cursor:default}
+.ul .stage img{transition:opacity .45s,transform .45s}
+.ul .stage img:not(.on){transform:scaleX(.82)}
+/* duplas: complementa tu … */
+.dup .cmp{display:inline-block;align-self:flex-start;margin-top:16px;background:var(--am2);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.dup .cmp+h3{margin-top:10px}
+/* pop-up: objetivos en frase */
+.pop .opts a{letter-spacing:0;font-size:14.5px;padding:0 16px;text-align:center}
+@media (max-width:900px){
+  .hero.full .wrap{min-height:0;padding-top:min(78vw,440px);padding-bottom:36px}
+  .hero.full .bg{left:0;width:100%;height:min(78vw,440px);object-fit:cover;object-position:62% 60%;-webkit-mask-image:none;mask-image:none}
+  .hero.full::before{background:linear-gradient(180deg,rgba(247,243,236,0) 0,rgba(247,243,236,0) min(64vw,360px),var(--cre) min(78vw,440px))}
+  .hero.full{background:var(--cre)}
+}
+@media (max-width:560px){
+  .obj{min-height:0;padding:14px 12px 18px}
+  .obj img{height:88px}
+  .obj b{font-size:15.5px}
+}

@@ -137,14 +137,15 @@
     const go = k => { i = (k + n) % n; sl.style.transform = `translateX(-${i * 100}%)`; d.forEach((x, j) => x.classList.toggle('on', j === i)) };
     d.forEach((x, j) => x.addEventListener('click', () => go(j))); setInterval(() => go(i + 1), 5200) });
 
-  /* ---------- Línea Ultra: el frasco gira ---------- */
-  $$('.ul .stage').forEach(st => { const im = $$('img', st), v = $$('.views span', st.parentElement); let i = 0, t;
-    const show = k => { i = k % im.length; im.forEach((x, j) => x.classList.toggle('on', j === i)); v.forEach((x, j) => x.classList.toggle('on', j === i)) };
-    st.addEventListener('mouseenter', () => { t = setInterval(() => show(i + 1), 650) });
-    st.addEventListener('mouseleave', () => { clearInterval(t); show(0) });
-    st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); clearInterval(t); show(Math.min(im.length - 1, Math.floor((e.clientX - r.left) / r.width * im.length))) });
+  /* ---------- Línea Ultra: el frasco gira solo (Víctor 7/12: sin «pasa el mouse»; con 3 fotos: frente, lado, reverso, lado) ---------- */
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.ul .stage').forEach((st, n) => { const im = $$('img', st), v = $$('.views span', st.parentElement), seq = [0, 1, 2, 1]; let k = 0, t;
+    const show = i => { im.forEach((x, j) => x.classList.toggle('on', j === i)); v.forEach((x, j) => x.classList.toggle('on', j === i)) };
+    const play = () => { clearInterval(t); if (!red) t = setInterval(() => { k = (k + 1) % seq.length; show(seq[k]) }, 1100) };
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? setTimeout(play, n * 350) : clearInterval(t)));
+    io.observe(st);
     let x0 = null; st.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
-    st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 25) show(i + (dx < 0 ? 1 : im.length - 1)); x0 = null }) });
+    st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 25) { k = (k + (dx < 0 ? 1 : seq.length - 1)) % seq.length; show(seq[k]); play() } x0 = null }) });
 
   /* ---------- cuánto te dura ---------- */
   $$('.calc').forEach(c => { const s = $('select', c); const f = () => { const p = P[s.value];
