@@ -540,3 +540,39 @@ h1,h2,h3,h4{letter-spacing:0}
   .obj img{height:88px}
   .obj b{font-size:15.5px}
 }
+/* ===== Portada 2027: imágenes de Víctor (11/12) ===== */
+.hero.full.v27{background:#F3EEE8}
+.hero.full.v27::before{display:none}
+.hero.full.v27 .bg{inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;-webkit-mask-image:none;mask-image:none}
+.hero.full.v27 .wrap{min-height:min(calc(100vw*1140/2880),720px)}
+.hero.full.v27 .tx{max-width:min(500px,36vw)}
+.obj.v27{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;aspect-ratio:582/560;min-height:0;height:auto;padding:0 47% 0 clamp(14px,1.6vw,22px);background:#F3EEE8;gap:6px}
+.obj.v27 .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;align-self:auto;transition:transform .45s}
+.obj.v27:hover .bgi{transform:scale(1.03)}
+.obj.v27 b{position:relative;z-index:1;font-size:clamp(14px,1.3vw,18px);line-height:1.2;justify-self:auto}
+.obj.v27 small{position:relative;z-index:1;display:block;padding:0;max-width:none;font-size:12px}
+.obj.v27 .go{position:relative;top:auto;right:auto;bottom:auto;margin-top:10px}
+.ultra-bg{background:#EFE6DA url(img/v27/ultra-fondo.webp) center/cover no-repeat}
+.ultra-bg::before,.ultra-bg::after{display:none}
+.dup .im.v27{background:none;height:auto;aspect-ratio:720/440;overflow:hidden;display:block;padding:0}
+.dup .im.v27 img{width:100%;height:100%;object-fit:cover}
+.club.v27{position:relative;display:block;background:#F6EFE6;min-height:clamp(420px,calc((100vw - 2*var(--gut))*1274/2448),620px)}
+.club.v27 .ph{position:absolute;inset:0}
+.club.v27 .ph picture{display:block;height:100%}
+.club.v27 .ph img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:right center}
+.club.v27 .tx{position:relative;z-index:1;max-width:50%}
+@media (max-width:900px){
+  .hero.full.v27 .bg{height:auto;aspect-ratio:780/608;object-position:center}
+  .hero.full.v27 .wrap{min-height:0;padding-top:calc(100vw*608/780 + 8px)}
+  .hero.full.v27 .tx{max-width:none}
+  .club.v27{min-height:0;display:flex;flex-direction:column}
+  .club.v27 .ph{order:-1}
+  .club.v27 .ph{position:static}
+  .club.v27 .ph img{aspect-ratio:720/540;height:auto;object-position:center}
+  .club.v27 .tx{max-width:none}
+}
+@media (max-width:560px){
+  .obj.v27{padding:0 45% 0 10px}
+  .obj.v27 b{font-size:12.5px}
+  .obj.v27 small,.obj.v27 .go{display:none}
+}
