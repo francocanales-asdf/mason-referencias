@@ -525,7 +525,7 @@ h1,h2,h3,h4{letter-spacing:0}
 .ul .stage img{transition:opacity .45s,transform .45s}
 .ul .stage img:not(.on){transform:scaleX(.82)}
 /* duplas: complementa tu … */
-.dup .cmp{display:inline-block;align-self:flex-start;margin-top:16px;background:var(--am2);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.dup .cmp{display:inline-block;align-self:flex-start;margin-top:16px;background:var(--am);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
 .dup .cmp+h3{margin-top:10px}
 /* pop-up: objetivos en frase */
 .pop .opts a{letter-spacing:0;font-size:14.5px;padding:0 16px;text-align:center}
