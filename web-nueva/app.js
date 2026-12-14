@@ -149,7 +149,7 @@
 
   /* ---------- cuánto te dura ---------- */
   $$('.calc').forEach(c => { const s = $('select', c); const f = () => { const p = P[s.value];
-    $('.out', c).innerHTML = `<img src="${p.img}" alt=""><div><div class="big">${p.dias}<small> días</small></div><div class="sm" style="margin-top:6px">${p.pres} · ${p.dosis}</div><div class="xs mu" style="margin-top:6px">Dosis tomada de la ficha técnica del producto.</div><button class="btn sm" style="margin-top:12px" data-add="${p.sku}">Agregar · ${money(p.precio)}</button></div>` };
+    $('.out', c).innerHTML = `<img src="${p.tab}" alt="${p.n}"><div><div class="big">${p.dias}<small> días</small></div><div class="sm" style="margin-top:6px">${p.pres} · ${p.dosis}</div><div class="xs mu" style="margin-top:6px">Dosis tomada de la ficha técnica del producto.</div><button class="btn sm" style="margin-top:12px" data-add="${p.sku}">Agregar · ${money(p.precio)}</button></div>` };
     s.addEventListener('change', f); f() });
 
   /* ---------- listado ---------- */
