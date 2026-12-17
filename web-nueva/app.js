@@ -9,6 +9,18 @@
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } }
   };
+  // menú desplegable: se cierra al elegir una opción, al bajar la página y al volver atrás; se reabre al volver a pasar el mouse o con el teclado
+  const nav = $('.nav');
+  if (nav) {
+    const cerrar = () => { nav.classList.add('off'); if (nav.contains(document.activeElement)) document.activeElement.blur() };
+    const abrir = () => { y0 = scrollY; nav.classList.remove('off') };
+    let y0 = 0;
+    $$('.nav>div').forEach(x => x.addEventListener('mouseenter', abrir));
+    nav.addEventListener('focusin', abrir);
+    nav.addEventListener('click', e => { if (e.target.closest('a')) cerrar() });
+    addEventListener('scroll', () => { if (Math.abs(scrollY - y0) > 40) cerrar() }, { passive: true });
+    addEventListener('pageshow', e => { if (e.persisted) cerrar() });
+  }
   const lock = on => document.body.classList.toggle('lock', on);
   function toast(t) { let el = $('.toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400) }
 
@@ -167,7 +179,10 @@
       const tt = o ? [o[1], `Productos para ${o[1].toLowerCase()}.`] : (T[h] || T.todos);
       tit.textContent = tt[0]; sub.textContent = `${tt[1]} ${vis} productos.`; cr.textContent = tt[0];
       const bk = o ? o[0] : (T[h] ? h : 'todos'), bi = $('#lban');
-      if (bi && window.BAN && BAN[bk]) { bi.src = `img/c/${bk}.webp`; bi.alt = tt[0];
+      const propio = !!window.BANP && BANP.includes(bk);
+      $('.lban').classList.toggle('full', propio);
+      if (bi && propio) { bi.src = `img/c/propio-${bk}.webp`; bi.alt = ''; $('#lcred').innerHTML = '' }
+      else if (bi && window.BAN && BAN[bk]) { bi.src = `img/c/${bk}.webp`; bi.alt = tt[0];
         $('#lcred').innerHTML = `Foto: <a href="${BAN[bk][1]}" target="_blank" rel="noopener">${BAN[bk][0].replace(/^@\s*/, '')} · Pexels</a>` }
       if (h === 'mas-vendidos') sel.value = 'ped'; sort();
     }
