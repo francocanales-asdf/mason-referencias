@@ -186,7 +186,7 @@
         $('#lcred').innerHTML = `Foto: <a href="${BAN[bk][1]}" target="_blank" rel="noopener">${BAN[bk][0].replace(/^@\s*/, '')} · Pexels</a>` }
       if (h === 'mas-vendidos') sel.value = 'ped'; sort();
     }
-    function sort() { const k = sel.value; cards.slice().sort((a, b) => k === 'asc' ? a.dataset.p - b.dataset.p : k === 'desc' ? b.dataset.p - a.dataset.p : b.dataset.ped - a.dataset.ped).forEach(c => lst.appendChild(c)) }
+    function sort() { const k = sel.value, fin = c => +(!!c.dataset.final && location.hash === '#objetivo-' + c.dataset.final); cards.slice().sort((a, b) => k === 'asc' ? a.dataset.p - b.dataset.p : k === 'desc' ? b.dataset.p - a.dataset.p : fin(a) - fin(b) || b.dataset.ped - a.dataset.ped).forEach(c => lst.appendChild(c)) }
     sel.addEventListener('change', sort); addEventListener('hashchange', apply); apply();
   }
 
