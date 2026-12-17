@@ -49,7 +49,7 @@
   function save() { store.set('mason_carrito', cart); render() }
   function add(sku, q = 1, sus = 0, open = true) {
     const p = P[sku]; if (!p || !p.stock) return;
-    const it = cart.find(i => i.sku === sku && i.sus === sus);
+    if (P[sku].nosus) sus = 0; const it = cart.find(i => i.sku === sku && i.sus === sus);
     it ? it.q += q : cart.push({ sku, q, sus }); save(); if (open) openCart(); else toast('Agregado al carrito');
   }
   function render() {
@@ -66,7 +66,7 @@
     b.innerHTML = cart.map((i, k) => { const p = P[i.sku]; return `<div class="ci"><a class="im" href="${p.url}"><img src="${p.img}" alt=""></a>
       <div><a class="n" href="${p.url}">${p.n}</a><div class="s">${p.pres}${p.dias ? ' · te dura ' + p.dias + ' días' : ''}</div>
       <div><span class="qty"><button data-q="${k}" data-d="-1" aria-label="Quitar uno">−</button><span>${i.q}</span><button data-q="${k}" data-d="1" aria-label="Agregar uno">+</button></span><button class="rm" data-rm="${k}">Quitar</button></div>
-      <select class="subsel" data-sus="${k}"><option value="0"${i.sus ? '' : ' selected'}>Compra única</option><option value="1"${i.sus ? ' selected' : ''}>Suscripción · ${SUS * 100} % menos${p.dias ? ', cada ' + p.dias + ' días' : ''}</option></select></div>
+      ${p.nosus ? '<span class="subsel">Compra única</span>' : `<select class="subsel" data-sus="${k}"><option value="0"${i.sus ? '' : ' selected'}>Compra única</option><option value="1"${i.sus ? ' selected' : ''}>Suscripción · ${SUS * 100} % menos${p.dias ? ', cada ' + p.dias + ' días' : ''}</option></select>`}</div>
       <div class="pr">${money(unit(i) * i.q)}${i.sus ? `<s>${money(p.precio * i.q)}</s>` : ''}</div></div>` }).join('') + comp();
   }
   function comp() {
