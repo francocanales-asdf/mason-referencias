@@ -294,8 +294,9 @@ p{margin:0}
 /* banner propio de Mason a todo el ancho (1905×449), con el texto a la izquierda */
 @media (min-width:901px){
   .lban.full{position:relative;padding:0}
-  .lban.full .wrap{min-height:max(300px,23.57vw);grid-template-columns:1fr}
+  .lban.full .wrap{min-height:23.57vw;grid-template-columns:1fr}
   .lban.full .bt{position:relative;z-index:1;max-width:50%}
+  .lban.full .lead{max-width:calc(41vw - max(var(--gut),(100vw - 1224px)/2))}  /* el texto no pisa la foto, que empieza al 42 % */
   .lban.full .bph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
   .lban.full .bph img{object-position:100% 50%}
 }

@@ -177,7 +177,7 @@
       $$('.tools .chip').forEach(c => c.classList.toggle('on', c.getAttribute('href') === '#' + h));
       const T = { 'todos': ['Todos los productos', 'Vitaminas y suplementos Mason Natural, con la dosis y lo que dura cada frasco.'], 'mas-vendidos': ['Más vendidos', 'Ordenados por pedidos en la tienda online en 2026.'], 'nuevos': ['Línea Ultra', 'Nuestros productos más nuevos.'] };
       const tt = o ? [o[1], `Productos para ${o[1].toLowerCase()}.`] : (T[h] || T.todos);
-      tit.textContent = tt[0]; sub.textContent = `${tt[1]} ${vis} productos.`; cr.textContent = tt[0];
+      tit.textContent = tt[0]; sub.textContent = `${tt[1]} ${vis} producto${vis === 1 ? '' : 's'}.`; cr.textContent = tt[0];
       const bk = o ? o[0] : (T[h] ? h : 'todos'), bi = $('#lban');
       const propio = !!window.BANP && BANP.includes(bk);
       $('.lban').classList.toggle('full', propio);
