@@ -603,3 +603,8 @@ h1,h2,h3,h4{letter-spacing:0}
 .mtile.ph span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;min-height:0;font-size:12px;hyphens:none;line-height:1.2;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .mtile.ph i{position:absolute;top:8px;right:8px;z-index:1;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.92);display:grid;place-items:center;font-style:normal;font-size:13px}
 @media (max-width:1100px){.mcompra .tiles{grid-template-columns:repeat(4,1fr)}}
+
+/* galería de la ficha con las 6 fotos de Víctor (21/12): la foto llena el cuadro y las miniaturas van sin margen */
+.gal.gf .th button{padding:0;overflow:hidden;aspect-ratio:1/1}
+.gal.gf .th button img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.gal.gf .th{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.gal.gf .th button{width:auto;border-radius:10px}}
