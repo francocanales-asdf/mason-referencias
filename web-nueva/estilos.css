@@ -608,3 +608,9 @@ h1,h2,h3,h4{letter-spacing:0}
 .gal.gf .th button{padding:0;overflow:hidden;aspect-ratio:1/1}
 .gal.gf .th button img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:900px){.gal.gf .th{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.gal.gf .th button{width:auto;border-radius:10px}}
+
+/* menú (Víctor 21/12, «se volvió a loquear»): si un menú quedó con foco (clic o arrastre en una tarjeta) y el mouse pasa a otro, se veían los dos encimados. Manda el que tiene el mouse, y lo de cada menú no se sale de su capa. */
+.nav:hover>div:not(:hover) .mega{display:none}
+.mega{isolation:isolate;z-index:2}
+/* Ciencia & Nutrición: banner propio de 1905×449 (Víctor 21/12), mismo armado que los banners de la tienda */
+@media (max-width:900px){.lban.full.bcn .bph img{object-position:78% 50%}}
