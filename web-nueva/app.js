@@ -242,11 +242,22 @@
   /* ---------- checkout ---------- */
   const co = $('#cosum');
   if (co) {
-    const st = subtotal(), env = st >= ENVIO ? 0 : 10;
+    const st = subtotal(), dep = $('#codep'), dis = $('#codis'), av = $('#coenv');
+    const pinta = () => {
+    // costo por distrito (Víctor 22/12): c = null si falta elegir o es provincia; 'no' = sin cobertura
+    const lima = dep.value === 'lima', op = dis.selectedOptions[0], cd = lima ? op.dataset.c : null, rec = $('#correc').classList.contains('on');
+    $('#codisl').hidden = !lima; dis.disabled = !lima; $('#codisp').hidden = lima; $('#codisp input').disabled = lima;
+    const no = lima && cd === 'no' && !rec, parcial = lima && !rec && M.envioParcial.includes(op.value);
+    const c = rec ? 0 : !lima || !cd || cd === 'no' ? null : st >= ENVIO ? 0 : +cd;
+    const txt = rec ? 'Recojo en tienda' : no ? 'Sin cobertura' : !lima ? 'Según tu dirección' : c === null ? (st >= ENVIO ? 'Gratis' : 'Elige tu distrito') : c ? money(c) : 'Gratis';
+    av.hidden = !(no || parcial);
+    av.innerHTML = no ? 'Por ahora no llegamos a tu distrito. Puedes elegir <b>Recojo en tienda</b>. <a class="lnk" href="tiendas.html">Ver tiendas</a>' : parcial ? `En ${op.value} llegamos solo a una parte del distrito. Antes de pagar, confirma tu dirección por el <button type="button" class="lnk" data-open="chat">chat</button> o al (01) 224 0306.` : '';
     co.innerHTML = cart.length ? cart.map(i => { const p = P[i.sku]; return `<div class="ci" style="grid-template-columns:60px 1fr auto;padding:12px 0"><div class="im" style="height:70px"><img src="${p.img}" style="height:60px" alt=""></div><div><div class="n" style="font-size:14px">${p.n} × ${i.q}</div><div class="s">${i.sus ? 'Suscripción' : 'Compra única'}</div></div><div class="pr" style="font-size:14px">${money(unit(i) * i.q)}</div></div>` }).join('') +
-      `<div style="display:flex;justify-content:space-between;margin-top:14px"><span>Subtotal</span><span>${money(st)}</span></div><div style="display:flex;justify-content:space-between;margin-top:6px" class="mu"><span>Envío (Lima Metropolitana)</span><span>${env ? 'según distrito' : 'Gratis'}</span></div><div style="display:flex;justify-content:space-between;margin-top:14px;font-size:19px;font-weight:500"><span>Total</span><span>${money(st)}</span></div>`
+      `<div style="display:flex;justify-content:space-between;margin-top:14px"><span>Subtotal</span><span>${money(st)}</span></div><div style="display:flex;justify-content:space-between;margin-top:6px" class="mu"><span>Envío</span><span id="cocosto">${txt}</span></div><div style="display:flex;justify-content:space-between;margin-top:14px;font-size:19px;font-weight:500"><span>Total</span><span id="cotot">${money(st + (c || 0))}</span></div>`
       : '<p class="mu">Tu carrito está vacío. <a class="lnk" href="tienda.html">Ver productos</a></p>';
-    $('#cofrm button.btn').toggleAttribute('disabled', !cart.length);
+    $('#cofrm button.btn').toggleAttribute('disabled', !cart.length || no);
+    };
+    dep.addEventListener('change', pinta); dis.addEventListener('change', pinta); $$('.pays .opt').forEach(o => o.addEventListener('click', () => setTimeout(pinta))); pinta();
     $('#cofrm').addEventListener('submit', e => { e.preventDefault(); toast('Esta es una maqueta: aquí no se procesa ningún pago') });
   }
 
