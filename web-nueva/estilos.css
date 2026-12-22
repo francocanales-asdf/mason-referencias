@@ -633,3 +633,5 @@ h1,h2,h3,h4{letter-spacing:0}
 .ul .stage video{opacity:0;pointer-events:none}
 .ul .stage.gira video{opacity:1}
 .ul .stage.gira img{opacity:0}
+@media (min-width:901px){.lban.full[data-b="nuevos"] .bph img{transform:scale(1.079);transform-origin:87.9% 66.7%}}  /* encuadre de la referencia de Víctor (22/12, 3:46 p. m.) */
+@media (max-width:900px){.lban.full.bno .bph img{object-position:81% 50%}}  /* las tres personas completas en celular */
