@@ -622,3 +622,4 @@ h1,h2,h3,h4{letter-spacing:0}
 /* títulos de las columnas del menú a la misma altura (22/12) */
 .nav .mega .wrap{align-items:start}
 @media (min-width:901px){.lban.full[data-b="mas-vendidos"] .bph{overflow:hidden}.lban.full[data-b="mas-vendidos"] .bph img{transform:scale(1.5);transform-origin:98.1% 31.4%}}  /* encuadre de la referencia de Víctor (22/12, 2:02 p. m.): la pareja más grande y a la izquierda */
+@media (min-width:901px){.lban.full.bpf .bph img{transform:scale(1.231);transform-origin:96.4% 7.1%}}  /* encuadre de la referencia de Víctor (22/12, 2:20 p. m.) */
