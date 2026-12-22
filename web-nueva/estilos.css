@@ -621,3 +621,5 @@ h1,h2,h3,h4{letter-spacing:0}
 /* Ciencia & Nutrición: banner propio de 1905×449 (Víctor 21/12), mismo armado que los banners de la tienda */
 @media (max-width:900px){.lban.full.bcn .bph img{object-position:78% 50%}}
 @media (max-width:900px){.lban:not(:has(.bph)){padding-top:clamp(40px,5vw,72px)}}  /* banners sin foto en celular: mismo aire que Mi cuenta */
+/* títulos de las columnas del menú a la misma altura (22/12) */
+.nav .mega .wrap{align-items:start}
