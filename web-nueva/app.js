@@ -180,7 +180,7 @@
       tit.textContent = tt[0]; sub.textContent = `${tt[1]} ${vis} producto${vis === 1 ? '' : 's'}.`; cr.textContent = tt[0];
       const bk = o ? o[0] : (T[h] ? h : 'todos'), bi = $('#lban');
       const propio = !!window.BANP && BANP.includes(bk);
-      $('.lban').classList.toggle('full', propio);
+      $('.lban').classList.toggle('foto', !propio); $('.lban').dataset.b = bk;
       if (bi && propio) { bi.src = `img/c/propio-${bk}.webp`; bi.alt = ''; $('#lcred').innerHTML = '' }
       else if (bi && window.BAN && BAN[bk]) { bi.src = `img/c/${bk}.webp`; bi.alt = tt[0];
         $('#lcred').innerHTML = `Foto: <a href="${BAN[bk][1]}" target="_blank" rel="noopener">${BAN[bk][0].replace(/^@\s*/, '')} · Pexels</a>` }
