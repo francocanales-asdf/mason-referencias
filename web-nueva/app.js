@@ -149,15 +149,17 @@
     const go = k => { i = (k + n) % n; sl.style.transform = `translateX(-${i * 100}%)`; d.forEach((x, j) => x.classList.toggle('on', j === i)) };
     d.forEach((x, j) => x.addEventListener('click', () => go(j))); setInterval(() => go(i + 1), 5200) });
 
-  /* ---------- Línea Ultra: el frasco gira solo (Víctor 7/12: sin «pasa el mouse»; con 3 fotos: frente, lado, reverso, lado) ---------- */
-  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $$('.ul .stage').forEach((st, n) => { const im = $$('img', st), v = $$('.views span', st.parentElement), seq = [0, 1, 2, 1]; let k = 0, t;
-    const show = i => { im.forEach((x, j) => x.classList.toggle('on', j === i)); v.forEach((x, j) => x.classList.toggle('on', j === i)) };
-    const play = () => { clearInterval(t); if (!red) t = setInterval(() => { k = (k + 1) % seq.length; show(seq[k]) }, 1100) };
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? setTimeout(play, n * 350) : clearInterval(t)));
-    io.observe(st);
-    let x0 = null; st.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
-    st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 25) { k = (k + (dx < 0 ? 1 : seq.length - 1)) % seq.length; show(seq[k]); play() } x0 = null }) });
+  /* ---------- Línea Ultra: giro 360° en video transparente. Con mouse gira al pasar por la tarjeta (22/12); en celular gira solo al verse ---------- */
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  $$('.ul').forEach(u => { const st = $('.stage', u), v = $('video', st); if (!v) return; let dentro = false;
+    v.addEventListener('playing', () => st.classList.add('gira'));
+    const gira = () => { dentro = true; v.loop = true; v.playbackRate = 1.5; v.play().catch(() => {}) };
+    /* al salir termina la vuelta rápido y se queda de frente */
+    const para = () => { dentro = false; v.loop = false; v.playbackRate = 3 };
+    v.addEventListener('ended', () => { if (!dentro) { st.classList.remove('gira'); v.currentTime = 0 } });
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; o.disconnect() } }), { rootMargin: '300px' }).observe(st);
+    if (mouse) { u.addEventListener('mouseenter', gira); u.addEventListener('mouseleave', para) }
+    else if (!red) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) gira(); else v.pause() }), { threshold: .5 }).observe(st) });
 
   /* ---------- cuánto te dura ---------- */
   $$('.calc').forEach(c => { const s = $('select', c); const f = () => { const p = P[s.value];

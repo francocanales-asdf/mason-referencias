@@ -626,3 +626,10 @@ h1,h2,h3,h4{letter-spacing:0}
 @media (max-width:900px){.lban.full.bti .bph img{object-position:94% 50%}}  /* los cinco pines completos en celular */
 @media (min-width:901px){.lban.full.bas .bph img{transform:scale(1.067);transform-origin:97.6% 7%}}  /* encuadre de la referencia de Víctor (22/12, 3:25 p. m.) */
 @media (max-width:900px){.lban.full.bas .bph img{object-position:93% 50%}}
+/* Línea Ultra: giro 360° en video transparente (22/12) */
+.ul .stage{margin-bottom:14px}
+.ul .stage img,.ul .stage video{position:absolute;height:296px;width:auto;aspect-ratio:420/812;opacity:1;transform:none;transition:none}
+.ul .stage img:not(.on){transform:none}
+.ul .stage video{opacity:0;pointer-events:none}
+.ul .stage.gira video{opacity:1}
+.ul .stage.gira img{opacity:0}
