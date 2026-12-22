@@ -621,5 +621,5 @@ h1,h2,h3,h4{letter-spacing:0}
 @media (max-width:900px){.lban:not(:has(.bph)){padding-top:clamp(40px,5vw,72px)}}  /* banners sin foto en celular: mismo aire que Mi cuenta */
 /* títulos de las columnas del menú a la misma altura (22/12) */
 .nav .mega .wrap{align-items:start}
-@media (min-width:901px){.lban.full[data-b="mas-vendidos"] .bph{overflow:hidden}.lban.full[data-b="mas-vendidos"] .bph img{transform:scale(1.5);transform-origin:98.1% 31.4%}}  /* encuadre de la referencia de Víctor (22/12, 2:02 p. m.): la pareja más grande y a la izquierda */
+@media (min-width:901px){.lban.full[data-b="mas-vendidos"] .bph{overflow:hidden}.lban.full[data-b="mas-vendidos"] .bph img{transform:scale(1.138);transform-origin:90% 0}}  /* encuadre de la referencia de Víctor (22/12, 2:02 p. m.): la pareja más grande y a la izquierda */
 @media (min-width:901px){.lban.full.bpf .bph img{transform:scale(1.231);transform-origin:96.4% 7.1%}}  /* encuadre de la referencia de Víctor (22/12, 2:20 p. m.) */
