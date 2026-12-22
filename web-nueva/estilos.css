@@ -285,7 +285,7 @@ p{margin:0}
 .pop .opts a:hover{background:#000}
 /* listado */
 .lhead{background:var(--cre);padding:clamp(40px,5vw,72px) 0 clamp(28px,3vw,40px)}
-.lhead .h1{font-size:clamp(36px,4.6vw,60px)}  /* un solo tamaño de título en todos los banners (Víctor 22/12) */
+.lhead .h1{font-size:clamp(36px,3.6vw,60px);font-weight:600;text-wrap:balance}  /* un solo título en todos los banners; en negrita como el ejemplo de Víctor para Duplas (22/12 10:59) */
 .lban{padding:clamp(28px,3.2vw,44px) 0}
 .lban .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .bph{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;background:var(--are);box-shadow:var(--sh)}
@@ -296,7 +296,7 @@ p{margin:0}
 @media (min-width:901px){
   .lban.full{position:relative;padding:0}
   .lban.full .wrap{min-height:23.57vw;grid-template-columns:1fr;align-items:start}
-  .lban.full .bt{position:relative;z-index:1;max-width:50%;padding:calc(9.5vw - 50px) 0 20px}  /* el título cae a la misma altura en todos */
+  .lban.full .bt{position:relative;z-index:1;max-width:50%;padding:calc(9.5vw - 50px) 0 10px}  /* el título cae a la misma altura en todos */
   .lban.full .lead{max-width:calc(41vw - max(var(--gut),(100vw - 1224px)/2))}  /* el texto no pisa la foto, que empieza al 42 % */
   .lban.full .bph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
   .lban.full .bph img{object-position:100% 50%}
