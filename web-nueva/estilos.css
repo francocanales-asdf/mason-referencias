@@ -623,3 +623,6 @@ h1,h2,h3,h4{letter-spacing:0}
 .nav .mega .wrap{align-items:start}
 @media (min-width:901px){.lban.full[data-b="mas-vendidos"] .bph{overflow:hidden}.lban.full[data-b="mas-vendidos"] .bph img{transform:scale(1.138);transform-origin:90% 0}}  /* encuadre de la referencia de Víctor (22/12, 2:02 p. m.): la pareja más grande y a la izquierda */
 @media (min-width:901px){.lban.full.bpf .bph img{transform:scale(1.231);transform-origin:96.4% 7.1%}}  /* encuadre de la referencia de Víctor (22/12, 2:20 p. m.) */
+@media (max-width:900px){.lban.full.bti .bph img{object-position:94% 50%}}  /* los cinco pines completos en celular */
+@media (min-width:901px){.lban.full.bas .bph img{transform:scale(1.067);transform-origin:97.6% 7%}}  /* encuadre de la referencia de Víctor (22/12, 3:25 p. m.) */
+@media (max-width:900px){.lban.full.bas .bph img{object-position:93% 50%}}
